@@ -2,8 +2,7 @@
 {% block title %}My profile · SkillSwap{% endblock %}
 {% block content %}
 <section class="page-heading"><span class="eyebrow">YOUR LEARNING PROFILE</span><h1>Make your profile yours.</h1><p>Tell other students what you can teach and what you want to learn.</p></section>
-<form method="post" class="card profile-form">
-{% csrf_token %}
+<form method="post" class="card profile-form">{% csrf_token %}
 <label for="bio">About me</label><textarea id="bio" name="bio" rows="3" placeholder="A little about your interests...">{{ profile.bio }}</textarea>
 <div class="skills-grid">
 <section><h2>I can teach</h2><p class="muted">Choose the skills you can share.</p>
@@ -11,8 +10,6 @@
 </section>
 <section><h2>I want to learn</h2><p class="muted">Choose the skills you want to develop.</p>
 {% for skill in skills %}<label class="check-row"><input type="checkbox" name="learn" value="{{ skill.id }}" {% if skill in profile.skills_learn.all %}checked{% endif %}><span>{{ skill.name }}</span></label>{% endfor %}
-</section>
-</div>
-<button class="btn" type="submit">Save my profile</button>
-</form>
+</section></div>
+<button class="btn" type="submit">Save my profile</button></form>
 {% endblock %}
