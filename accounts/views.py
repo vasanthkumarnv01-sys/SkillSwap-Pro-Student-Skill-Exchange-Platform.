@@ -29,7 +29,7 @@ def login_user(request):
         user = authenticate(request, username=request.POST.get("username", ""), password=request.POST.get("password", ""))
         if user is not None:
             login(request, user)
-            return redirect("home")
+            return redirect("dashboard")
         messages.error(request, "Invalid username or password.")
     return render(request, "login.html")
 
@@ -57,3 +57,22 @@ def browse_users(request):
     if skill_query:
         users = users.filter(skills_teach__name__icontains=skill_query).distinct()
     return render(request, "browse.html", {"users": users, "skill_query": skill_query})
+
+@login_required
+def dashboard(request):
+    profile, _ = Profile.objects.get_or_create(user=request.user)
+    incoming = request.user.received_requests.select_related("sender").order_by("-created")
+    outgoing = request.user.sent_requests.select_related("receiver").order_by("-created")
+    matches = Profile.objects.exclude(user=request.user).filter(
+        skills_teach__in=profile.skills_learn.all()
+    ).select_related("user").prefetch_related("skills_teach", "skills_learn").distinct()[:6]
+    context = {
+        "profile": profile,
+        "incoming_pending": incoming.filter(status="Pending").count(),
+        "sent_count": outgoing.count(),
+        "teach_count": profile.skills_teach.count(),
+        "learn_count": profile.skills_learn.count(),
+        "matches": matches,
+        "recent_requests": incoming[:4],
+    }
+    return render(request, "dashboard.html", context)
