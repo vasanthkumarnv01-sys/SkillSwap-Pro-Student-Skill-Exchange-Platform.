@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
@@ -49,7 +49,7 @@ def profile(request):
         messages.success(request, "Profile updated.")
         return redirect("profile")
     return render(request, "profile.html", {"profile": profile, "skills": skills})
-    
+
 @login_required
 def browse_users(request):
     skill_query = request.GET.get("skill", "").strip()
