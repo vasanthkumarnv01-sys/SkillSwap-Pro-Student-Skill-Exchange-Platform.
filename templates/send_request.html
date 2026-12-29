@@ -1,3 +1,12 @@
-{% extends 'base.html' %}{% block title %}Send a request — SkillSwap{% endblock %}
-{% block content %}<section class="form-card"><div class="eyebrow">START AN EXCHANGE</div><h1>Connect with {{ receiver.username }}</h1><p>Tell them what you can offer and what you'd like to learn.</p>
-<form method="post">{% csrf_token %}<label>Skill you can offer</label><input name="offered" placeholder="e.g. Python basics" required maxlength="100"><label>Skill you want to learn</label><input name="requested" placeholder="e.g. UI design" required maxlength="100"><button class="button full">Send request →</button></form><p class="muted"><a href="{% url 'browse' %}">← Back to Explore</a></p></section>{% endblock %}
+{% extends "base.html" %}
+{% block title %}Send a request · SkillSwap{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">START AN EXCHANGE</span><h1>Connect with {{ receiver.username }}.</h1><p>Suggest a fair exchange: one skill you can teach and one you hope to learn.</p></section>
+<form method="post" class="card form-card">
+{% csrf_token %}
+<label for="offered">Skill you can teach</label><input id="offered" name="offered" required placeholder="e.g. Python">
+<label for="requested">Skill you want to learn</label><input id="requested" name="requested" required placeholder="e.g. React">
+<button class="btn" type="submit">Send exchange request</button>
+<a class="text-link" href="{% url 'browse' %}">Cancel</a>
+</form>
+{% endblock %}
