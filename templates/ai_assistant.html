@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}AI Learning Assistant — SkillSwap{% endblock %}
+{% block content %}
+<style>
+.ai-page{max-width:980px;margin:42px auto 70px}.ai-hero{padding:34px;border-radius:22px;background:linear-gradient(130deg,#142d27,#28604b);color:#fff}.ai-hero .eyebrow{color:#bce7d2}.ai-hero h1{font-size:clamp(2rem,5vw,3rem);margin:12px 0}.ai-hero p{color:#d7e9df;max-width:680px;line-height:1.7}.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.ai-card{background:#fff;border:1px solid #e3e9e3;border-radius:18px;padding:23px}.ai-card h2{margin:0 0 8px}.ai-card p{color:#66736b;line-height:1.6}.ai-card label{display:block;font-weight:700;margin:15px 0 7px}.ai-card textarea,.ai-card input{width:100%;box-sizing:border-box;border:1px solid #d6e0d7;border-radius:11px;padding:12px;font:inherit;background:#fbfcfa}.ai-card textarea{min-height:130px;resize:vertical}.ai-card button{margin-top:13px;border:0;border-radius:999px;padding:12px 19px;background:#1c4938;color:white;font-weight:700;cursor:pointer}.ai-answer{white-space:normal;line-height:1.8;background:#f1f6f1;border-radius:16px;padding:22px;margin-top:20px}.ai-note{color:#718077;font-size:.9rem;margin-top:16px}@media(max-width:700px){.ai-grid{grid-template-columns:1fr}.ai-hero{padding:25px}}
+</style>
+<section class="ai-page">
+<div class="ai-hero"><div class="eyebrow">YOUR PERSONAL AI STUDY PARTNER</div><h1>Learn smarter with SkillSwap AI.</h1><p>Ask questions, get clear explanations, and create a practical learning roadmap based on the skills you want to develop.</p></div>
+<div class="ai-grid">
+<article class="ai-card"><h2>AI Tutor</h2><p>Ask programming questions and get step-by-step explanations with examples.</p><form method="post">{% csrf_token %}<input type="hidden" name="mode" value="chat"><label for="question">Your question</label><textarea id="question" name="question" placeholder="Explain Django models with a simple example..." required>{{ question }}</textarea><button type="submit">Ask AI ↗</button></form></article>
+<article class="ai-card"><h2>Learning Roadmap</h2><p>Generate a six-week plan with weekly goals, exercises and a portfolio project.</p><form method="post">{% csrf_token %}<input type="hidden" name="mode" value="roadmap"><label for="goal">Your learning goal</label><input id="goal" name="goal" value="{{ goal }}" placeholder="e.g. Become a React developer" required><button type="submit">Generate roadmap ↗</button></form></article>
+</div>
+{% if answer %}<section class="ai-answer"><h2>{{ answer_title }}</h2>{{ answer|linebreaks }}</section>{% endif %}
+<p class="ai-note">AI can make mistakes. Verify important information and do not share passwords, API keys or sensitive personal data.</p>
+</section>
+{% endblock %}
