@@ -22,7 +22,7 @@ This repository is configured as a Django Python serverless application.
    - `DJANGO_SECRET_KEY`: a long, random secret value.
    - `DJANGO_DEBUG`: `False`.
    - `DATABASE_URL`: a PostgreSQL connection URL from a hosted database (Neon or another PostgreSQL provider).
-5. Redeploy after saving the environment variables.
+5. Redeploy after saving the environment variables. The Vercel build hook checks the production settings and runs Django migrations automatically.
 
 Vercel detects Django from the root-level `manage.py`, `requirements.txt`, and `WSGI_APPLICATION` setting. The project uses Vercel's native Django framework support; no custom `vercel.json` or `/api` handler is needed. Vercel collects and serves files from `STATIC_ROOT` at `STATIC_URL` during the build.
 
@@ -30,14 +30,7 @@ Vercel detects Django from the root-level `manage.py`, `requirements.txt`, and `
 
 Vercel serverless functions do not provide persistent local disk storage. The SQLite database fallback under `/tmp` is only for a temporary preview and can be reset between function instances. For real accounts, profiles, and exchange requests, configure a persistent PostgreSQL database and set `DATABASE_URL`.
 
-After setting `DATABASE_URL`, run migrations once from a terminal with the same database URL:
-
-```bash
-python -m pip install -r requirements.txt
-python manage.py migrate
-```
-
-To create an admin login:
+The build hook runs `python manage.py migrate --noinput` against `DATABASE_URL` on each deployment, so the tables and starter skill list are created automatically. To create an admin login, pull the Vercel environment variables locally with `vercel env pull` and then run:
 ```bash
 python manage.py createsuperuser
 ```
