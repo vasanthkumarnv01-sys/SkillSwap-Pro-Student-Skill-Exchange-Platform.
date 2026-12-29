@@ -24,7 +24,7 @@ This repository is configured as a Django Python serverless application.
    - `DATABASE_URL`: a PostgreSQL connection URL from a hosted database (Neon or another PostgreSQL provider).
 5. Redeploy after saving the environment variables.
 
-The repository contains `vercel.json` and `api/index.py` for the Django WSGI entry point. Static CSS is served from the `static/` directory.
+Vercel detects Django from the root-level `manage.py`, `requirements.txt`, and `WSGI_APPLICATION` setting. The project uses Vercel's native Django framework support; no custom `vercel.json` or `/api` handler is needed. Vercel collects and serves files from `STATIC_ROOT` at `STATIC_URL` during the build.
 
 ### Database setup
 
