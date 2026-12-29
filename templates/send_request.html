@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}Send a request — SkillSwap{% endblock %}
+{% block content %}<section class="form-card"><div class="eyebrow">START AN EXCHANGE</div><h1>Connect with {{ receiver.username }}</h1><p>Tell them what you can offer and what you'd like to learn.</p>
+<form method="post">{% csrf_token %}<label>Skill you can offer</label><input name="offered" placeholder="e.g. Python basics" required maxlength="100"><label>Skill you want to learn</label><input name="requested" placeholder="e.g. UI design" required maxlength="100"><button class="button full">Send request →</button></form><p class="muted"><a href="{% url 'browse' %}">← Back to Explore</a></p></section>{% endblock %}
