@@ -1,6 +1,18 @@
-{% extends 'base.html' %}{% block title %}My profile — SkillSwap{% endblock %}
-{% block content %}<div class="page-heading"><div class="eyebrow">YOUR LEARNING IDENTITY</div><h1>My profile</h1><p>Choose the skills you can share and the skills you want to develop.</p></div>
-<form method="post" class="panel">{% csrf_token %}<label>About me</label><textarea name="bio" rows="3" placeholder="A little about yourself...">{{ profile.bio }}</textarea>
-<div class="skill-columns"><div><h3>I can teach</h3>{% for skill in skills %}<label class="check"><input type="checkbox" name="teach" value="{{ skill.id }}" {% if skill in profile.skills_teach.all %}checked{% endif %}>{{ skill.name }}</label>{% empty %}<p>No skills added yet. Ask an administrator to add skills.</p>{% endfor %}</div>
-<div><h3>I want to learn</h3>{% for skill in skills %}<label class="check"><input type="checkbox" name="learn" value="{{ skill.id }}" {% if skill in profile.skills_learn.all %}checked{% endif %}>{{ skill.name }}</label>{% empty %}<p>No skills available yet.</p>{% endfor %}</div></div>
-<button class="button" type="submit">Save profile →</button></form>{% endblock %}
+{% extends "base.html" %}
+{% block title %}My profile · SkillSwap{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">YOUR LEARNING PROFILE</span><h1>Make your profile yours.</h1><p>Tell other students what you can teach and what you want to learn.</p></section>
+<form method="post" class="card profile-form">
+{% csrf_token %}
+<label for="bio">About me</label><textarea id="bio" name="bio" rows="3" placeholder="A little about your interests...">{{ profile.bio }}</textarea>
+<div class="skills-grid">
+<section><h2>I can teach</h2><p class="muted">Choose the skills you can share.</p>
+{% for skill in skills %}<label class="check-row"><input type="checkbox" name="teach" value="{{ skill.id }}" {% if skill in profile.skills_teach.all %}checked{% endif %}><span>{{ skill.name }}</span></label>{% endfor %}
+</section>
+<section><h2>I want to learn</h2><p class="muted">Choose the skills you want to develop.</p>
+{% for skill in skills %}<label class="check-row"><input type="checkbox" name="learn" value="{{ skill.id }}" {% if skill in profile.skills_learn.all %}checked{% endif %}><span>{{ skill.name }}</span></label>{% endfor %}
+</section>
+</div>
+<button class="btn" type="submit">Save my profile</button>
+</form>
+{% endblock %}
