@@ -4,6 +4,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .models import Profile
+from .ai_service import generate_ai_response
 from skills.models import Skill
 
 def home(request):
@@ -76,3 +77,51 @@ def dashboard(request):
         "recent_requests": incoming[:4],
     }
     return render(request, "dashboard.html", context)
+
+@login_required
+def ai_assistant(request):
+    profile, _ = Profile.objects.get_or_create(user=request.user)
+    teach_skills = ", ".join(profile.skills_teach.values_list("name", flat=True)) or "not added yet"
+    learn_skills = ", ".join(profile.skills_learn.values_list("name", flat=True)) or "not added yet"
+    answer = ""
+    answer_title = ""
+    question = ""
+    goal = ""
+
+    if request.method == "POST":
+        mode = request.POST.get("mode", "chat")
+        if mode == "roadmap":
+            goal = request.POST.get("goal", "").strip()[:200]
+            if goal:
+                prompt = (
+                    "Create a practical six-week learning roadmap. Include weekly goals, hands-on exercises, "
+                    "one portfolio project, self-assessment checkpoints and free resource types. Adapt the plan "
+                    "to the student's current skills. Use headings and bullets.\n"
+                    f"Goal: {goal}\nCan teach: {teach_skills}\nWants to learn: {learn_skills}"
+                )
+                answer_title = "Your personalized six-week roadmap"
+            else:
+                messages.error(request, "Enter a learning goal first.")
+        else:
+            question = request.POST.get("question", "").strip()[:2000]
+            if question:
+                prompt = f"Student question: {question}\nCan teach: {teach_skills}\nWants to learn: {learn_skills}"
+                answer_title = "AI tutor response"
+            else:
+                messages.error(request, "Type a question for the AI tutor.")
+
+        if (goal if mode == "roadmap" else question):
+            try:
+                answer = generate_ai_response(
+                    "You are SkillSwap AI, a friendly and accurate programming and learning coach. "
+                    "Explain concepts step by step, use beginner-friendly examples, and be honest when uncertain. "
+                    "Do not claim to have run code or verified external facts.",
+                    prompt,
+                )
+            except RuntimeError as exc:
+                messages.error(request, str(exc))
+
+    return render(request, "ai_assistant.html", {
+        "answer": answer, "answer_title": answer_title,
+        "question": question, "goal": goal,
+    })
