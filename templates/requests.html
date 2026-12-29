@@ -5,18 +5,15 @@
 <div class="section-head"><h2>Received requests</h2></div>
 {% for r in received %}
 <article class="card request-card">
-  <div><strong>{{ r.sender.username }}</strong> wants to learn <strong>{{ r.skill_offered }}</strong> and offers <strong>{{ r.skill_requested }}</strong>.</div>
-  <span class="status status-{{ r.status|lower }}">{{ r.status }}</span>
-  {% if r.status == "Pending" %}
-  <div class="actions">
-    <form method="post" action="{% url 'accept' r.id %}">{% csrf_token %}<button class="btn" type="submit">Accept</button></form>
-    <form method="post" action="{% url 'reject' r.id %}">{% csrf_token %}<button class="btn btn-secondary" type="submit">Decline</button></form>
-  </div>
-  {% endif %}
+<div><strong>{{ r.sender.username }}</strong> offers <strong>{{ r.skill_offered }}</strong> and wants to learn <strong>{{ r.skill_requested }}</strong>.</div>
+<span class="status status-{{ r.status|lower }}">{{ r.status }}</span>
+{% if r.status == "Pending" %}<div class="actions">
+<form method="post" action="{% url 'accept' r.id %}">{% csrf_token %}<button class="btn" type="submit">Accept</button></form>
+<form method="post" action="{% url 'reject' r.id %}">{% csrf_token %}<button class="btn btn-secondary" type="submit">Decline</button></form>
+</div>{% endif %}
 </article>
-{% empty %}<div class="empty-state"><h3>No requests yet</h3><p>When a student sends you an exchange request, it will appear here.</p></div>{% endfor %}
+{% empty %}<div class="empty-state"><h3>No requests yet</h3><p>New exchange requests will appear here.</p></div>{% endfor %}
 <div class="section-head"><h2>Sent requests</h2></div>
-{% for r in sent %}
-<article class="card request-card"><div>To <strong>{{ r.receiver.username }}</strong> · offering {{ r.skill_offered }} for {{ r.skill_requested }}</div><span class="status status-{{ r.status|lower }}">{{ r.status }}</span></article>
+{% for r in sent %}<article class="card request-card"><div>To <strong>{{ r.receiver.username }}</strong> · offering {{ r.skill_offered }} for {{ r.skill_requested }}</div><span class="status status-{{ r.status|lower }}">{{ r.status }}</span></article>
 {% empty %}<div class="empty-state"><p>You have not sent any requests yet. Explore students to find a match.</p></div>{% endfor %}
 {% endblock %}
