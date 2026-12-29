@@ -36,8 +36,8 @@ class AccountFlowTests(TestCase):
     def test_profile_saves_teach_and_learn_skills(self):
         user = User.objects.create_user(username="teacher", password="StrongPass123!")
         profile = Profile.objects.create(user=user)
-        python = Skill.objects.create(name="Python")
-        react = Skill.objects.create(name="React")
+        python, _ = Skill.objects.get_or_create(name="Python")
+        react, _ = Skill.objects.get_or_create(name="React")
         self.client.force_login(user)
         response = self.client.post(reverse("profile"), {
             "bio": "I enjoy building web apps.",
