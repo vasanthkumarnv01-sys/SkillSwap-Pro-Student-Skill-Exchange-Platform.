@@ -13,12 +13,7 @@ def send_request(request, user_id):
         offered = request.POST.get("offered", "").strip()
         requested = request.POST.get("requested", "").strip()
         if offered and requested:
-            SwapRequest.objects.create(
-                sender=request.user,
-                receiver=receiver,
-                skill_offered=offered,
-                skill_requested=requested,
-            )
+            SwapRequest.objects.create(sender=request.user, receiver=receiver, skill_offered=offered, skill_requested=requested)
             return redirect("browse")
     return render(request, "send_request.html", {"receiver": receiver})
 
