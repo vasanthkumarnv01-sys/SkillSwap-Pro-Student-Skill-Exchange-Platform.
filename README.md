@@ -1,50 +1,53 @@
-# SkillSwap — Student Skill Exchange Platform
+# SkillSwap — AI-powered Student Skill Exchange Platform
 
-SkillSwap helps students learn from each other. Members list the skills they can teach and the skills they want to learn, discover suitable peers, and manage exchange requests.
+SkillSwap helps students exchange knowledge, discover peers and manage skill requests. The AI Learning Assistant adds an AI tutor and personalized learning roadmaps.
 
-## Features
-- Student registration and login
-- Personal profile with bio, teach skills, and learn skills
-- Dashboard with exchange statistics and suggested peer matches
-- Browse and search students by teaching skill
-- Send, accept, and decline skill-exchange requests
-- Django admin for managing platform data
+## AI features
+- AI tutor for programming and learning questions.
+- Personalized six-week roadmap with weekly goals, exercises, a portfolio project and checkpoints.
+- Profile-aware guidance using the signed-in student's teach/learn skills.
+- API credentials remain server-side and are stored in environment variables.
 
-## Technology
-- Python 3.12
-- Django 5.2
-- HTML, CSS, and Django templates
-- PostgreSQL in production; SQLite for local development
-- WhiteNoise for static assets
-- Vercel deployment
+The integration uses an OpenAI-compatible Chat Completions API. Defaults: OpenAI API base `https://api.openai.com/v1`, model `gpt-4o-mini`. Optional settings: `OPENAI_API_BASE_URL`, `OPENAI_MODEL`.
+
+## Configure AI on Vercel
+In Vercel, open **Project Settings → Environment Variables** and add:
+- `OPENAI_API_KEY` = your provider API key
+- `OPENAI_MODEL` = `gpt-4o-mini` (optional)
+- `OPENAI_API_BASE_URL` = `https://api.openai.com/v1` (optional)
+
+Apply to Production and Preview as needed, save, then redeploy. Never commit the API key to GitHub.
 
 ## Run locally
 ```bash
-git clone https://github.com/vasanthkumarnv01-sys/SkillSwap-Pro-Student-Skill-Exchange-Platform..git
-cd SkillSwap-Pro-Student-Skill-Exchange-Platform.
 python -m venv .venv
-# Activate .venv, then:
+# Activate the virtual environment
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
 ```
+Set `OPENAI_API_KEY` in your shell before using the AI tutor. Open `/ai-assistant/` after logging in.
 
 ## Deploy to Vercel
-Import this repository into Vercel. Vercel detects Django from `manage.py` and the WSGI entrypoint. Add these Environment Variables for Production and Preview as required:
-
+Vercel detects Django from `manage.py` and the WSGI entrypoint. Add:
 - `DJANGO_SECRET_KEY`: long random secret
 - `DJANGO_DEBUG`: `False`
-- `DATABASE_URL`: persistent PostgreSQL connection URL (required for production)
+- `DATABASE_URL`: persistent PostgreSQL connection URL
 - `DJANGO_ALLOWED_HOSTS`: `.vercel.app,localhost,127.0.0.1`
 - `CSRF_TRUSTED_ORIGINS`: `https://*.vercel.app`
+- `OPENAI_API_KEY`: AI provider key
 
-Then redeploy. Do not use SQLite for production on Vercel because its filesystem is not persistent.
+Redeploy after environment variable changes. Do not use SQLite for production because Vercel's filesystem is not persistent.
 
-## Run tests
-```bash
-python manage.py check
-python manage.py test
-```
+## Main routes
+- `/` Home
+- `/register/` Registration
+- `/login/` Login
+- `/dashboard/` Student dashboard
+- `/profile/` Profile and skills
+- `/browse/` Explore students
+- `/ai-assistant/` AI tutor and learning roadmap
+- `/swap/requests/` Exchange requests
 
 ## Author
 Vasanth Kumar
