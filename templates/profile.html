@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}My profile — SkillSwap{% endblock %}
+{% block content %}<div class="page-heading"><div class="eyebrow">YOUR LEARNING IDENTITY</div><h1>My profile</h1><p>Choose the skills you can share and the skills you want to develop.</p></div>
+<form method="post" class="panel">{% csrf_token %}<label>About me</label><textarea name="bio" rows="3" placeholder="A little about yourself...">{{ profile.bio }}</textarea>
+<div class="skill-columns"><div><h3>I can teach</h3>{% for skill in skills %}<label class="check"><input type="checkbox" name="teach" value="{{ skill.id }}" {% if skill in profile.skills_teach.all %}checked{% endif %}>{{ skill.name }}</label>{% empty %}<p>No skills added yet. Ask an administrator to add skills.</p>{% endfor %}</div>
+<div><h3>I want to learn</h3>{% for skill in skills %}<label class="check"><input type="checkbox" name="learn" value="{{ skill.id }}" {% if skill in profile.skills_learn.all %}checked{% endif %}>{{ skill.name }}</label>{% empty %}<p>No skills available yet.</p>{% endfor %}</div></div>
+<button class="button" type="submit">Save profile →</button></form>{% endblock %}
