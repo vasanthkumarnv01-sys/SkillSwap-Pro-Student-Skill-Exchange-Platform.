@@ -44,7 +44,6 @@ DATABASE_URL = os.environ.get("DATABASE_URL")
 if DATABASE_URL:
     DATABASES = {"default": dj_database_url.parse(DATABASE_URL, conn_max_age=0, ssl_require=True)}
 else:
-    # Preview-only fallback. Vercel's /tmp filesystem is not persistent.
     DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": "/tmp/db.sqlite3"}}
 
 AUTH_PASSWORD_VALIDATORS = [
