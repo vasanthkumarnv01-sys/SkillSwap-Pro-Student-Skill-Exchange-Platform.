@@ -1,2 +1,5 @@
+[tool.vercel]
+entrypoint = "skillswap.wsgi:application"
+
 [tool.vercel.scripts]
 build = "python build.py"
